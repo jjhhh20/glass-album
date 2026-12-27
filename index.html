@@ -144,18 +144,51 @@ html{scroll-padding-top:94px}
 #trail{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px}
 #trail button{color:inherit;font:inherit;letter-spacing:inherit}
 #trail button:hover,#trail button:focus-visible{text-decoration:underline;text-underline-offset:4px}
-#kicker{white-space:nowrap}
-#up{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:500}
-#up .ico{width:15px;height:15px;stroke-width:1.9}
-#up:hover{color:var(--red);border-color:#eea7b0}
-#tools{row-gap:6px}
-.place-level{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-.place-level .pill{white-space:normal}
+#headline{margin-bottom:16px}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.title-row h1{min-width:0;text-wrap:balance}
+.title-row button{flex:none;white-space:nowrap}
+#up,#allPhotos{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:500}
+#up .ico,#allPhotos .ico{width:15px;height:15px;stroke-width:1.9}
+#up:hover,#allPhotos:hover{color:var(--red);border-color:#eea7b0}
+#subnav{gap:9px;padding-bottom:15px;margin-bottom:12px}
+.place-level{display:grid;align-items:start;grid-template-columns:42px minmax(0,1fr);gap:6px}
+.place-kind{font-size:13px;line-height:31px;font-weight:650;letter-spacing:.05em;color:#526478}
+.place-options{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.place-level .pill{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .place-level .all-level{min-width:94px}
 .place-level .pill:hover{border-color:#ed98a3}
-#topics .pill.active:hover{color:white}
-.reset-inline{color:var(--red);font-size:13px;margin-left:4px}
-#topics:empty{display:none}
+#tools,.results-caption,#kicker,.legend{display:flex;align-items:center;flex-wrap:wrap}
+#tools{justify-content:space-between;gap:10px 14px;margin:0 0 14px}
+#subnav[hidden]+#tools{border-top:1px solid var(--line);padding-top:14px}
+.results-caption{gap:7px 14px}
+#kicker{gap:10px;line-height:1.4}
+#scope{font-size:16px;font-weight:650}
+#shown{font-size:13px;color:var(--muted);white-space:nowrap}
+#clear{font-size:13px;font-weight:500;color:#245b9c}
+#clear:hover{text-decoration:underline;text-underline-offset:3px}
+.legend{gap:8px}
+.legend select,#contentButton{border-color:#d7dee9;color:#2e4058;min-height:34px}
+.legend select:hover,#contentButton:hover,#contentButton[aria-expanded=true]{border-color:#839ab5;color:var(--ink)}
+#contentButton{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#contentButton .filter{width:17px;height:17px;stroke-width:2}
+#contentButton .down{height:15px;width:15px}
+#contentButton[aria-expanded=true] .down{transform:rotate(180deg)}
+#contentValue:empty{display:none}
+#contentValue:not(:empty){padding-left:8px;border-left:1px solid #acc6e3;font-weight:600}
+#contentButton.applied,.legend select.applied{background:#eaf3ff;border-color:#a6c6ed;color:#164c89}
+#contentPanel{position:fixed;z-index:7;overflow:auto;overscroll-behavior:contain;width:min(284px,100vw - 24px);padding:6px;border:1px solid #d7dfe9;background:white;box-shadow:0 9px 32px #17365f22,0 2px 6px #17365f10;border-radius:10px}
+#contentHint{font-weight:600;font-size:13px;color:#283c57;line-height:1.6;padding:7px 9px 10px;overflow-wrap:anywhere}
+#contentPanel #topics{display:grid;gap:1px;margin:0;border-block:1px solid #e5eaf1;padding:4px 0}
+.content-option{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border-radius:5px;padding:8px 10px;color:#23344c;min-height:37px}
+.content-option .ico{width:15px;height:15px;stroke-width:2.6;visibility:hidden}
+.content-option .option-count{margin-left:auto;color:#5d6e83;font-size:13px}
+.content-option:hover{background:#f3f6f9;color:#15283d}
+.content-option.active{background:#eaf3ff;font-weight:600;color:#164c89}
+.content-option.active .ico{visibility:visible}
+.content-option.active .option-count{color:inherit}
+.content-option:focus-visible{outline-offset:-2px;outline-width:2px}
+#contentHelp{color:#586a80;margin:8px 9px 4px;font-size:12px;line-height:1.6}
 #openNav,.nav-heading{display:none}
 #shelf{position:sticky;top:98px;align-self:start;max-height:calc(100dvh - 109px);overflow:auto;padding:0 6px 5px 0;scrollbar-width:thin;scrollbar-color:#ccd4df transparent;overscroll-behavior:contain}
 .nav ul,.nav li{list-style:none;margin:0;padding:0}
@@ -194,15 +227,7 @@ html{scroll-padding-top:94px}
 .level-3 .leaf-mark{width:12px;margin-left:1px}
 .shot .caption strong{min-width:0}
 .shot .caption .meta .resolution{display:inline;margin-left:1em}
-@media(min-width:901px){
- main:has(.place-level + .place-level) #headline{margin-bottom:11px}
- main:has(.place-level + .place-level) #topics{margin-bottom:10px}
- #subnav:has(.place-level + .place-level){padding-bottom:11px;margin-bottom:14px}
-}
 @media(max-width:640px){.shot .caption .meta .resolution{display:none}}
-@media(max-width:480px){
- .place-level + .place-level{border-top:1px solid var(--line);padding-top:8px}
-}
 .shot.located{outline:3px solid var(--accent);outline-offset:3px}
 .sheet .sideLinks{align-items:center}
 #show .bar #imgTitle{min-width:0;overflow-wrap:anywhere}
@@ -237,28 +262,54 @@ html{scroll-padding-top:94px}
  #openNav{margin-left:-4px}
  #trail{gap:3px 8px}
  .kicker{gap:3px 8px;letter-spacing:.06em}
- #headline{gap:10px}
+ #headline{margin-bottom:12px}
  .heading-copy{width:100%}
+ .title-row{gap:8px}
+ #up,select,#allPhotos,#contentButton{font-size:12px;padding:6px 7px}
+ #up,#allPhotos{gap:4px}
+ #up .ico,#allPhotos .ico{width:13px;height:13px}
+ #subnav{gap:8px;margin-bottom:11px;padding-bottom:12px}
+ .place-level{grid-template-columns:32px minmax(0,1fr);gap:4px}
+ .place-options{gap:6px 5px}
+ .place-kind{font-size:12px;line-height:34px}
+ .place-level .all-level{min-width:0}
+ .place-level .pill{min-height:34px;padding:5px 7px;font-size:12px}
+ .place-level .pill span{font-size:11px;margin-left:4px}
+ #tools{gap:9px;margin-bottom:12px}
+ #scope{font-size:15px}
+ #shown,#clear{font-size:12.5px}
+ #kicker{gap:8px}
+ .results-caption{gap:10px}
  .legend{gap:6px}
- #up,select{font-size:12px;padding:6px}
- #up{gap:4px}
- #up .ico{width:13px;height:13px}
- #topics:not(:empty){margin-bottom:12px}
- .place-level,#topics{gap:6px}
- #subnav{gap:8px;margin-bottom:12px;padding-bottom:12px}
- .place-level .all-level{min-width:86px}
- .place-level .pill{max-width:100%}
+ #contentButton{gap:4px}
+ #contentButton .filter{width:15px;height:15px}
+ .legend select,#contentButton{min-height:36px}
+ .content-option{min-height:40px}
  .shot .caption strong{white-space:normal;line-height:1.45;font-size:12.5px;overflow-wrap:anywhere;text-wrap:balance}
  .shot .caption .meta{white-space:normal;font-size:11px}
  #show .bar{gap:8px}
  #show .bar div{gap:5px}
  html{scroll-padding-top:125px}
 }
+@media(max-width:500px){
+ .results-caption{width:100%}
+ #clear{margin-left:auto}
+ #contentButton.applied .content-label{display:none}
+ #contentValue:not(:empty){padding:0;border:0}
+ .legend{width:100%;flex-wrap:nowrap}
+ .legend select,#byContent{flex:1 1 auto;min-width:0}
+ #contentButton{width:100%}
+ #byContent{flex-shrink:0}
+ .legend select{min-width:86px;padding:6px 3px}
+ #contentButton .filter{display:none}
+}
 @media(max-width:359px){
  .brand small{font-size:9px}
  .legend{gap:4px}
  #up,select{font-size:11px;padding:5px}
  #up .ico{display:none}
+ #contentButton,.legend select{font-size:11px;padding:5px 3px}
+ #contentButton{gap:2px}
 }
 
 
@@ -300,7 +351,7 @@ html{scroll-padding-top:94px}
 <button id="home" class="brand" aria-label="返回地点总览">
 <svg class="mark" viewBox="0 0 38 44" aria-hidden="true"><path fill="#d21530" d="M1 41 12 4l7 8-6 21z"/><path fill="#fc3544" d="m14 3 23 1-15 8zM15 34l7-19 14-8-8 24L9 42z"/><path fill="#bd1837" d="m21 17 7 14-13 3z"/></svg>
 <span><b>玻璃之城</b><small>镜之边缘：催化剂　/　截图相册</small></span></button>
-<label class="searchBox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.4"/><path d="M16 16l5 5"/></svg><input type="search" id="search" autocomplete="off" aria-label="搜索全部截图" placeholder="搜索地名、建筑、主题或文件名"></label>
+<label class="searchBox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.4"/><path d="M16 16l5 5"/></svg><input type="search" id="search" autocomplete="off" aria-label="搜索全部截图" placeholder="搜索地名、建筑、画面内容或文件名"></label>
 <button class="how" id="about">分类说明</button>
 <button id="copyPage" type="button" title="复制本页链接" aria-label="复制本页链接"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14.5a5 5 0 0 0 7 .25l4-4a5 5 0 0 0-7-7l-2 2M15 9.5a5 5 0 0 0-7-.25l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>复制链接</span></button><span id="copiedPage" role="status"></span>
 </header>
@@ -315,19 +366,38 @@ html{scroll-padding-top:94px}
     <div class="heading-copy">
       <div class="kicker">
         <nav id="trail" aria-label="当前位置"></nav>
-        <span id="kicker" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
-      <h1 id="title" tabindex="-1">地点总览</h1>
+      <div class="title-row">
+        <h1 id="title" tabindex="-1">地点总览</h1>
+        <button id="up" type="button" class="secondary" hidden><span data-svg="up"></span><span>返回上一级</span></button>
+        <button id="allPhotos" type="button" class="secondary">浏览全部原图<span data-svg="arrow"></span></button>
+      </div>
       <p id="desc" class="description"></p>
     </div>
-    <div id="tools" class="legend" hidden>
-      <button id="up" type="button" class="secondary"><span data-svg="up"></span><span>返回上一级</span></button>
-      <select id="conf" aria-label="按归类依据筛选"></select>
+  </div>
+  <nav id="subnav" aria-label="按地点和场景切换" hidden></nav>
+  <div id="tools" hidden>
+    <div class="results-caption">
+      <div id="kicker" role="status" aria-live="polite" aria-atomic="true">
+        <strong id="scope"></strong><span id="shown"></span>
+      </div>
+      <button type="button" id="clear" hidden>清除筛选</button>
+    </div>
+    <div class="legend" role="group" aria-label="筛选和排序当前截图">
+      <div id="byContent">
+        <button type="button" class="secondary" id="contentButton" aria-expanded="false" aria-controls="contentPanel">
+          <span data-svg="filter"></span><span class="content-label">画面内容</span><span id="contentValue"></span><span data-svg="down"></span>
+        </button>
+        <div id="contentPanel" hidden role="group" aria-labelledby="contentHint" aria-describedby="contentHelp">
+          <div id="contentHint"></div>
+          <div id="topics"></div>
+          <p id="contentHelp">一张截图可同时计入多项。</p>
+        </div>
+      </div>
+      <select id="conf" aria-label="按归类依据筛选" title="按归类依据筛选"></select>
       <select id="sort" aria-label="排序方式"><option value="asc">拍摄时间 ↑</option><option value="desc">拍摄时间 ↓</option></select>
     </div>
   </div>
-  <div id="topics" role="group" aria-label="画面主题"></div>
-  <nav id="subnav" aria-label="按地点和场景切换" hidden></nav>
 <div id="grid" class="grid"></div>
 <div id="nothing" hidden><p>没有匹配的截图</p><button id="reset" class="secondary">查看全部原图</button></div>
 <div id="pager"></div>
@@ -341,7 +411,7 @@ html{scroll-padding-top:94px}
 <div class="sheet"><div><h2 id="place"></h2><small id="meta"></small><p id="why"></p></div><div class="sideLinks"><button type="button" id="locate" class="secondary">前往分类</button><button id="copyPhoto" type="button" class="secondary" title="复制这张截图的链接">复制链接</button><span id="copiedShot" role="status"></span><a id="full" class="secondary primary" target="_blank" rel="noreferrer">打开原图 ↗</a></div></div>
 </dialog>
 <dialog id="info" aria-labelledby="infoTitle"><div class="line"><h2 id="infoTitle">这组截图如何分类</h2><button id="infoClose" aria-label="关闭说明">×</button></div>
-<p>左侧目录用箭头展开。右侧的地点和场景各占一行，选中场景后仍能直接换地点。点「全部场景」返回所在地点，点「全部地点」可看整个大区。「返回上一级」和标题上方的红色路径也能返回。</p><p>例如「锚头区 › 微光高地 › AllCom 办公楼」。相册按拍摄地点整理，在水晶谷等位置根据画面细分场景。开发区和库格保全总部按画面分组。场景名有助于搜索。</p><p>广告牌、飞行器和夏德大厦远景等是画面主题。可以在地点内筛选，同一张截图可属于多个主题。地点与场景标签显示各自的总张数。切换地点会清除筛选，保留拍摄时间排序。再点选中的主题可取消筛选。</p>
+<h3>先选地点，再选场景</h3><p>例如「奇景区 › 海洋港 › 樱花露台与泳池」。点「全部场景」可回到海洋港，点「全部地点」可看整个奇景区。也能点红色路径或「返回上一级」。</p><h3>在当前范围筛选截图</h3><p>「画面内容」只筛选当前范围里的截图。例如，樱花露台与泳池共 18 张，选「广告牌」会显示其中 8 张。部分画面里同时有飞行器，数量会重叠。点「清除筛选」就能回到原来的 18 张。</p><p>「归类依据」可在有多种依据时进一步筛选。切换地点或场景会重置筛选，保留排序。要在全相册找广告牌，请先选「全部原图」。</p><p>原「樱花屋顶」收藏在左栏的「单独查看」里，10 张截图都保留了各自的拍摄地点。夏德大厦的近景可在「天空之城」查看。</p><h3>地点如何确定</h3><p>相册按拍摄地点整理，在水晶谷等位置根据画面细分场景。开发区和库格保全总部按画面分组。场景名有助于搜索。</p>
 <h3>413 张不同原图</h3>
 <p>相册收录 413 张不同的游戏原图。列表显示小尺寸预览，打开大图后可查看原始分辨率。</p>
 <ul id="breakdown"></ul>
@@ -381,6 +451,10 @@ for(const r of [...rows,...thumbs]){
 }
 
 // 分类树只决定网页导航。原始目录、清单、截图网址始终取相册内的原记录。
+// 旧收藏按原目录收录，和画面内的物件分开处理。
+const roofTag=topics.rooftop;
+const roofRows=rows.filter(r=>r.tags.includes(roofTag));
+delete topics.rooftop;
 const tree=new Map();
 const depth1=areas.map(a=>a.title);
 function nodeFor(path){
@@ -442,6 +516,7 @@ let state={},display=[],page=1,current=0,focusIndex=null,expanded=new Set(),befo
 function el(tag,cl='',txt){const e=document.createElement(tag);if(cl)e.className=cl;if(txt!==undefined)e.textContent=txt;return e}
 function btn(cl,txt,func){const b=el('button',cl,txt);b.type='button';b.onclick=func;return b}
 const paths={
+ check:'M5 12l4 4L19 6',
  up:'M5 10l6-6 6 6M11 4v11a4 4 0 0 0 4 4h5',
  overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  images:'M5 4h16v13H5zM2 8v12h15M5 14l4-4 4 4 3-3 5 5M16 7h.1',
@@ -549,7 +624,7 @@ function renderFull(r){
  big.src=r.url;
 }
 
-function initialState(){return {mode:'home',path:'',topic:'',q:'',status:'',order:'asc'}}
+function initialState(){return {mode:'home',path:'',collection:false,topic:'',q:'',status:'',order:'asc'}}
 function readState(){
  const s=initialState(),h=new URLSearchParams(location.hash.slice(1));
  if(h.has('thumbs'))s.mode='thumbs';
@@ -558,7 +633,8 @@ function readState(){
   s.path=tree.has(folder)?folder:(tree.has(area)?area:'');
   if(h.has('uncertain'))s.path='待确认';
   s.topic=Object.keys(topics).find(k=>h.has(k))||'';
-  if(h.has('all')||h.has('q')||s.path||s.topic)s.mode='all';
+  s.collection=h.has('rooftop');
+  if(h.has('all')||h.has('q')||s.collection||s.path||s.topic)s.mode='all';
  }
  s.q=h.get('q')||'';
  const choices=s.mode==='thumbs'?['缩略图推断','待确认']:Object.keys(notes);
@@ -570,6 +646,7 @@ function address(){
  const h=new URLSearchParams();
  if(state.mode!=='home')h.set(state.mode,'');
  if(state.path){h.set('area',state.path.split('/')[0]);if(state.path.includes('/'))h.set('folder',state.path)}
+ if(state.collection)h.set('rooftop','');
  if(state.topic)h.set(state.topic,'');
  if(state.q)h.set('q',state.q);
  if(state.status)h.set('status',state.status);
@@ -585,6 +662,7 @@ function setHistory(replace,y){
 function sync(y=0,shelfY=null){
  if(viewer.open){focusIndex=null;viewer.close();big.removeAttribute('src')}
  if(by('info').open)by('info').close();
+ closeContent(false);
  closeMenu(false);
  if(query.value!==state.q)query.value=state.q;
  sort.value=state.order;
@@ -601,7 +679,7 @@ function navigate(next,options={}){
  }
  state={...initialState(),...next};page=p;
  if(!state.q)beforeSearch=null;
- const keepFocus=[query,conf,sort].includes(document.activeElement);
+ const keepFocus=[query,conf,sort,by('contentButton')].includes(document.activeElement);
  sync(y);
  setHistory(replace,y);
  if(!keepFocus&&document.activeElement===document.body)by('title').focus({preventScroll:true});
@@ -636,7 +714,7 @@ function sidebar(){
  const quick=el('div','quick');
  const overview=rowButton('地点总览',areas.length,state.mode==='home',()=>navigate({}),'overview');
  overview.title=areas.length+' 个分类';
- quick.append(overview,rowButton('全部原图',rows.length,originals&&!state.path,()=>branch(''),'images'));
+ quick.append(overview,rowButton('全部原图',rows.length,originals&&!state.path&&!state.collection,()=>branch(''),'images'));
  holder.append(quick);
  function drawNode(n){
   const li=el('li','level-'+n.depth),row=el('div','nav-row');
@@ -675,7 +753,10 @@ function sidebar(){
  head.append(el('h2','','按地点浏览'),collapse);category.append(head);
  const list=el('ul','roots');list.append(...areas.map(a=>drawNode(tree.get(a.title))));
  category.append(list);holder.append(category);
- const extra=el('section','nav-extra');extra.append(el('h2','','单独查看'),rowButton('仅有缩略图',thumbs.length,state.mode==='thumbs',()=>navigate({mode:'thumbs',order:state.order}),'small'));
+ const extra=el('section','nav-extra');extra.append(el('h2','','单独查看'));
+ const oldRoof=rowButton('原「樱花屋顶」收藏',roofRows.length,originals&&state.collection&&!state.path,()=>navigate({mode:'all',collection:true,order:state.order}));
+ oldRoof.title='原「樱花🌸屋顶」文件夹里的 '+roofRows.length+' 张原图';
+ extra.append(oldRoof,rowButton('仅有缩略图',thumbs.length,state.mode==='thumbs',()=>navigate({mode:'thumbs',order:state.order}),'small'));
  extra.append(el('p','muted','未找到同名原图'));
  holder.append(extra);nav.replaceChildren(holder);
  shelf.scrollTop=offset;
@@ -683,6 +764,8 @@ function sidebar(){
 function breadcrumb(){
  const t=by('trail'),group=ancestors(state.path),up=by('up');
  t.replaceChildren();
+ up.hidden=state.mode==='home';
+ by('allPhotos').hidden=!up.hidden;
  if(state.mode==='home'){
   t.textContent='镜之边缘 · 催化剂　 /　 2025.03 — 2025.06';
   return;
@@ -696,7 +779,7 @@ function breadcrumb(){
     const c=btn('crumb',n.label,()=>branch(n.path));c.title='返回'+n.label;t.append(c)
    }
   });
- }else t.textContent=state.mode==='thumbs'?'仅有缩略图':'原图相册';
+ }else t.textContent=state.mode==='thumbs'?'仅有缩略图':state.collection?'原图相册　/　个人收藏':'原图相册';
  const parent=group.at(-2);
  const fromSearch=state.q&&beforeSearch;
  up.querySelector('span').textContent=state.q?'返回搜索前':'返回上一级';
@@ -718,15 +801,17 @@ function placeRows(){
   const kind=group.depth===1&&group.children.some(n=>n.children.length)?(group.path==='待确认'?'分组':'地点'):childKind(group);
   const line=el('div','place-level');line.dataset.group=group.path;line.dataset.level=group.depth;
   line.setAttribute('role','group');line.setAttribute('aria-label',group.label+'的'+kind);
+  const options=el('div','place-options');
+  line.append(el('span','place-kind',kind),options);
   const current=route[group.depth];
   const all=chip('全部'+kind,group.items.length,!current,()=>branch(group.path));
   all.dataset.path=group.path;all.title='查看'+group.label+'的全部截图';all.classList.add('all-level');
-  line.append(all);
+  options.append(all);
   for(const child of group.children){
    const b=chip(child.label,child.items.length,current===child,()=>branch(child.path));
    b.dataset.path=child.path;
    b.title='查看'+child.label+' · '+child.items.length+' 张';
-   line.append(b)
+   options.append(b)
   }
   box.append(line)
  }
@@ -757,60 +842,81 @@ function imageCard(r,i){
  b.append(picture(r,null),caption);b.title=[path.replaceAll('/',' › '),r.scene,r.name,r.size,r.status].join('\n');
  b.dataset.id=r.id;b.setAttribute('aria-label',r.name+' '+label);return b
 }
-function topicChips(source){
- const bar=by('topics');bar.replaceChildren();
- if(state.mode==='thumbs')return;
- for(const [key,label] of Object.entries(topics)){
-  const count=source.filter(r=>r.tags.includes(label)).length;
-  if(!count&&state.topic!==key)continue;
-  const active=state.topic===key;
-  const b=chip(label,count,active,()=>{
-   if(state.mode==='home')navigate({mode:'all',topic:key});
-   else updateFilter({topic:active?'':key})
+function contentOptions(source,label){
+ const bar=by('topics'),trigger=by('contentButton');
+ bar.replaceChildren();
+ function add(key,label,n){
+  const current=state.topic===key;
+  const b=btn('content-option'+(current?' active':''),'',()=>{
+   closeContent(true);
+   if(!current)updateFilter({topic:key});
   });
-  b.dataset.topic=key;b.title=(active?'取消筛选':'筛选')+'「'+label+'」';
-  bar.append(b);
+  b.dataset.topic=key;b.setAttribute('aria-pressed',String(current));
+  b.append(icon('check'),el('span','option-label',label),el('span','option-count',n+' 张'));bar.append(b)
  }
- if(state.status&&state.topic)bar.append(btn('reset-inline','清除筛选',clearFilters));
+ add('','全部内容',source.length);
+ for(const [key,text] of Object.entries(topics)){
+  const n=source.filter(r=>r.tags.includes(text)).length;
+  if(n||state.topic===key)add(key,text,n);
+ }
+ by('byContent').hidden=state.mode==='thumbs'||bar.children.length<2;
+ const active=topics[state.topic]||'';
+ trigger.classList.toggle('applied',!!active);
+ by('contentValue').textContent=active;
+ const within=state.status?label+'中标为「'+state.status+'」':label;
+ by('contentHint').textContent='在'+within+'的 '+source.length+' 张截图中筛选';
+ trigger.title=by('contentHint').textContent;
+ trigger.setAttribute('aria-label','画面内容，'+(active||'全部内容')+'。'+trigger.title);
 }
 function filters(pool,isThumb){
  const words=state.q.trim().split(/\s+/).map(textNorm).filter(Boolean);
- const base=pool.filter(r=>words.every(w=>r.q.includes(w)));
+ const matched=pool.filter(r=>words.every(w=>r.q.includes(w)));
+ // 有些旧书签曾在一个地点内按原文件夹筛选。仍能单独取消这个限制。
+ const base=state.collection&&state.path?matched.filter(r=>r.tags.includes(roofTag)):matched;
  const topicRows=state.topic?base.filter(r=>r.tags.includes(topics[state.topic])):base;
  const statusRows=state.status?base.filter(r=>r.status===state.status):base;
  display=state.status?topicRows.filter(r=>r.status===state.status):[...topicRows];
  if(state.order==='desc')display.reverse();
  const options=isThumb?['缩略图推断','待确认']:Object.keys(notes);
- conf.replaceChildren(new Option('全部依据 · '+topicRows.length,''));
+ conf.replaceChildren(new Option(state.status?'全部依据':'归类依据',''));
  for(const st of options){
   const n=topicRows.filter(r=>r.status===st).length;
   if(n||st===state.status)conf.add(new Option(st+' · '+n,st))
  }
  conf.value=state.status;
- topicChips(statusRows)
+ conf.hidden=conf.options.length<3&&!state.status;
+ conf.classList.toggle('applied',!!state.status);
+ const node=tree.get(state.path);
+ const areaScope=node&&node.depth>1?(childKind(tree.get(node.up))==='地点'?'当前地点':'当前场景'):'当前大区';
+ const scope=state.q?'搜索结果':isThumb?'缩略图':node?(node.path==='待确认'||node.path==='开场与城市全景'?'当前分类':areaScope):state.collection?'收藏截图':'全部原图';
+ const label=state.q?'搜索结果':node?'「'+node.label+'」':state.collection?'原「樱花屋顶」收藏':'相册';
+ const legacy=state.path&&state.collection;
+ const active=!!(state.topic||state.status||legacy);
+ by('scope').textContent=legacy?'原屋顶收藏':scope;
+ by('shown').textContent=active?'显示 '+display.length+' / '+matched.length+' 张':'共 '+matched.length+' 张';
+ by('clear').hidden=!active;
+ contentOptions(statusRows,label);
 }
 function render(){
  const isThumb=state.mode==='thumbs',home=state.mode==='home',node=tree.get(state.path);
  sidebar();breadcrumb();placeRows();
  by('tools').hidden=home;
- query.placeholder=isThumb?'在缩略图中搜索':'搜索地名、建筑、主题或文件名';
+ query.placeholder=isThumb?'在缩略图中搜索':'搜索地名、建筑、画面内容或文件名';
  query.setAttribute('aria-label',isThumb?'搜索缩略图':'搜索全部原图');
- const intro=by('desc'),title=by('title'),kicker=by('kicker');
+ const intro=by('desc'),title=by('title');
  by('nothing').hidden=true;by('pager').replaceChildren();
- kicker.hidden=home;
  if(home){
-  display=[];title.textContent='地点总览';kicker.textContent='';
+  display=[];title.textContent='地点总览';intro.hidden=false;
   intro.textContent=rows.length+' 张原图　·　按拍摄地点归档，点开封面查看街区和场景';
-  topicChips(rows);
   grid.className='grid';grid.replaceChildren(...areas.map(folderCard));document.title='玻璃之城 · 镜之边缘 催化剂截图相册';return;
  }
- const pool=isThumb?thumbs:(node?node.items:rows);
+ const pool=isThumb?thumbs:node?node.items:state.collection?roofRows:rows;
  filters(pool,isThumb);
- title.textContent=state.q?'“'+state.q+'” 的搜索结果':node?node.label:(isThumb?'仅有缩略图':(topics[state.topic]||'全部原图'));
- document.title=title.textContent+' · 玻璃之城截图相册';
- kicker.textContent='·　'+display.length+' 张';
- intro.textContent=isThumb?'仅存缩略图，点开可查看位置线索。':state.topic==='rooftop'?'最初选出的 10 张屋顶参考图，点开可查看拍摄地点和归类依据。':state.topic==='shard'?'从其他位置拍到的夏德大厦和风轮。登楼后的照片在「天空之城」。':node?.path==='待确认'?'保留地点线索，点开图片查看原因。':(matchMedia('(pointer:coarse)').matches?'点开大图，左右滑动翻页':'点击看大图　·　按 ← → 翻页　·　按 Esc 关闭');
- by('reset').textContent=state.q?'清除搜索':'清除筛选';
+ title.textContent=state.q?'“'+state.q+'” 的搜索结果':node?node.label:isThumb?'仅有缩略图':state.collection?'原「樱花屋顶」收藏':'全部原图';
+ document.title=(state.topic?topics[state.topic]+' · ':'')+title.textContent+' · 玻璃之城截图相册';
+ intro.textContent=isThumb?'仅存缩略图，点开可查看位置线索。':state.collection&&!state.path?'最初选出的 10 张屋顶参考图，点开可查看拍摄地点和归类依据。':node?.path==='待确认'?'保留地点线索，点开图片查看原因。':'';
+ intro.hidden=!intro.textContent;
+ by('reset').textContent=state.q&&by('clear').hidden?'清除搜索':'清除筛选';
  showPage()
 }
 function showPage(){
@@ -855,7 +961,7 @@ function runSearch(){
  if(!state.q)beforeSearch={state:{...state},y:scrollY,p:page};
  navigate({mode:state.mode==='thumbs'?'thumbs':'all',q:value,order:state.order},{replace:!!state.q});
 }
-function clearFilters(){navigate({...state,status:'',topic:''},{replace:true})}
+function clearFilters(){navigate({...state,status:'',topic:'',collection:state.collection&&!state.path},{replace:true})}
 function updateFilter(patch){navigate({...state,...patch},{replace:true})}
 function openMenu(){
  if(!mobile.matches)return;
@@ -870,11 +976,65 @@ function closeMenu(restoreFocus=true){
  by('main').inert=false;$('.top').inert=false;shelf.inert=mobile.matches;
  if(restoreFocus)by('openNav').focus({preventScroll:true})
 }
+const contentButton=by('contentButton'),panel=by('contentPanel');
+function closeContent(focus=false){
+ if(panel.hidden)return;
+ panel.hidden=true;contentButton.setAttribute('aria-expanded','false');
+ if(focus)contentButton.focus({preventScroll:true})
+}
+function placeContent(){
+ if(panel.hidden)return;
+ const a=contentButton.getBoundingClientRect();
+ const safe=12,topBar=$('.top').getBoundingClientRect().bottom;
+ const available=innerHeight-a.bottom-safe-6,above=a.top-topBar-12;
+ const useAbove=available<panel.scrollHeight&&above>available;
+ const right=Math.min(innerWidth-safe,$('.legend').getBoundingClientRect().right);
+ const left=Math.max(safe,Math.min(a.left,right-panel.offsetWidth));
+ panel.style.left=left+'px';
+ panel.style.maxHeight=Math.max(135,useAbove?above:available)+'px';
+ const y=useAbove?a.top-6-panel.offsetHeight:a.bottom+6;
+ panel.style.top=Math.max(safe,Math.min(y,innerHeight-panel.offsetHeight-safe))+'px';
+}
+function openContent(){
+ const a=contentButton.getBoundingClientRect();
+ if(a.top<$('.top').getBoundingClientRect().bottom||a.bottom>innerHeight-20)contentButton.scrollIntoView({block:'center'});
+ panel.hidden=false;contentButton.setAttribute('aria-expanded','true');
+ placeContent();
+ by('topics').querySelector('.active').focus({preventScroll:true});
+}
+contentButton.onclick=()=>panel.hidden?openContent():closeContent(true);
+contentButton.onkeydown=e=>{
+ if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();openContent()}
+};
+panel.onkeydown=e=>{
+ const keys=['ArrowDown','ArrowUp','Home','End'];
+ if(!keys.includes(e.key))return;
+ e.preventDefault();
+ const items=Array.from(by('topics').children),here=items.indexOf(document.activeElement);
+ const i=e.key==='Home'?0:e.key==='End'?items.length-1:(here+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+ items[i].focus();
+};
+document.addEventListener('keydown',e=>{
+ if(panel.hidden||e.key!=='Escape')return;
+ e.preventDefault();closeContent(true)
+});
+for(const kind of ['pointerdown','focusin'])document.addEventListener(kind,e=>{
+ if(!panel.hidden&&!by('byContent').contains(e.target))closeContent(false)
+});
+window.addEventListener('resize',placeContent);
+window.addEventListener('scroll',()=>{
+ if(panel.hidden)return;
+ const a=contentButton.getBoundingClientRect();
+ if(a.top<$('.top').getBoundingClientRect().bottom||a.bottom>innerHeight)closeContent(false);
+ else placeContent();
+},{passive:true});
+by('allPhotos').onclick=()=>branch('');
+by('clear').onclick=clearFilters;
 by('openNav').onclick=openMenu;
 by('closeNav').onclick=by('backdrop').onclick=()=>closeMenu();
 mobile.addEventListener('change',()=>{closeMenu(false);revealBranch()});
 by('home').onclick=()=>navigate({});
-by('reset').onclick=()=>state.q?clearSearch():clearFilters();
+by('reset').onclick=()=>state.q&&by('clear').hidden?clearSearch():clearFilters();
 by('about').onclick=()=>by('info').showModal();by('infoClose').onclick=()=>by('info').close();
 by('close').onclick=()=>viewer.close();$('.prev').onclick=()=>show(current-1);$('.next').onclick=()=>show(current+1);
 by('locate').onclick=()=>{
